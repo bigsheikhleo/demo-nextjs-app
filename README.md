@@ -1,19 +1,21 @@
 # Demo Next.js App
 
-A production-ready Next.js application with Docker deployment configuration.
+A production-ready Next.js application with Docker deployment configuration using **Bun**.
 
 ## Features
 
 - ⚡ **Next.js 15** - Latest version with App Router
+- 🚀 **Bun** - Ultra-fast JavaScript runtime (3x faster than npm)
 - 🎨 **Tailwind CSS** - Utility-first CSS framework
 - 📦 **TypeScript** - Type safety out of the box
-- 🐳 **Docker** - Containerized deployment
+- 🐳 **Docker** - Containerized deployment with Bun
 - 🔒 **HTTPS** - Automatic SSL with Let's Encrypt
-- 🚀 **Production Ready** - Optimized build with standalone output
+- 🏎️ **Production Ready** - Optimized build with standalone output
 
 ## Tech Stack
 
 - **Framework**: Next.js 15
+- **Runtime**: Bun 1.3+
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Deployment**: Docker + Nginx Proxy + Let's Encrypt
@@ -22,17 +24,22 @@ A production-ready Next.js application with Docker deployment configuration.
 
 ### Local Development
 
-1. **Install dependencies:**
+1. **Install Bun (if not already installed):**
    ```bash
-   npm install
+   curl -fsSL https://bun.sh/install | bash
    ```
 
-2. **Run development server:**
+2. **Install dependencies:**
    ```bash
-   npm run dev
+   bun install
    ```
 
-3. **Open browser:**
+3. **Run development server:**
+   ```bash
+   bun dev
+   ```
+
+4. **Open browser:**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
@@ -107,13 +114,13 @@ nano .env.production
 ## Available Scripts
 
 ```bash
-# Development
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run start        # Start production server
-npm run lint         # Run ESLint
+# Development with Bun
+bun dev              # Start development server
+bun run build        # Build for production
+bun start            # Start production server
+bun run lint         # Run ESLint
 
-# Docker
+# Docker (builds with Bun inside container)
 docker compose up --build              # Build and run
 docker compose up -d --build           # Build and run in background
 docker compose down                    # Stop and remove containers
