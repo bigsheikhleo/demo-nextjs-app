@@ -1,0 +1,58 @@
+networks:
+  nginx-proxy-net:
+    name: nginx-proxy-net
+    external: true
+
+services:
+  demo-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo-nextjs-app
+    restart: unless-stopped
+
+    # Environment variables
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_APP_NAME=Demo Next.js App
+
+      # Nginx Proxy Configuration
+      # Change this to your actual domain
+      - VIRTUAL_HOST=demo.yourdomain.com
+      - VIRTUAL_PORT=3000
+
+      # Let's Encrypt Configuration
+      # Change this to your actual domain and email
+      - LETSENCRYPT_HOST=demo.yourdomain.com
+      - LETSENCRYPT_EMAIL=your-email@gmail.com
+
+    # Optional: Environment file for secrets
+    # Uncomment and create .env.production for production secrets
+    # env_file:
+    #   - .env.production
+
+    # Connect to nginx-proxy network
+    networks:
+      - nginx-proxy-net
+
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+
+    # Optional: Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    # Optional: Health check
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
